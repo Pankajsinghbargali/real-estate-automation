@@ -75,6 +75,10 @@ Ye paanchon repos ek hi family hain — skills, real estate, social media, autom
 
 ---
 
+> 🙌 Huge Shoutout to My Brothers — [Bharat Singh](https://github.com/imbharat420) & [Techh Jork](https://github.com/techhjork) — the tech brains behind the scenes who patiently explain every tech bit to me and helped make all of this happen. Go follow them! ⭐
+
+---
+
 ## ⭐ Pasand Aaya? Ye Karo 👇
 
 - ⭐ **Star this repo** — taaki aur real estate teams tak ye system pahunche
