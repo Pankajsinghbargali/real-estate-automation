@@ -1,0 +1,5 @@
+name: real_estate_listing_verification
+title: "Real Estate Listing Verification"
+description: "Verifies RERA status, documents, area, price and photos so a property listing is honest and ready to publish, for use whenever a listing is created, updated or boosted."
+category: "Work and knowledge"
+include_in_prompt: true

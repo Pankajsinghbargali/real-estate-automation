@@ -1,0 +1,226 @@
+{
+    "active": false,
+    "connections": {
+        "Google Sheets Append Enquiry": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "Telegram Alert (Optional)",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "Phone Present?": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "WhatsApp Project Enquiry",
+                        "type": "main"
+                    }
+                ],
+                [
+                    {
+                        "index": 0,
+                        "node": "Flag No Phone",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "Webhook - Website Form": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "Phone Present?",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "WhatsApp Project Enquiry": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "Google Sheets Append Enquiry",
+                        "type": "main"
+                    }
+                ]
+            ]
+        }
+    },
+    "meta": {
+        "templateCredsSetupCompleted": false
+    },
+    "name": "Website Enquiry to WhatsApp & Google Sheets",
+    "nodes": [
+        {
+            "id": "b1111111-1111-4111-8111-111111111111",
+            "name": "Webhook - Website Form",
+            "parameters": {
+                "httpMethod": "POST",
+                "options": {},
+                "path": "website-enquiry",
+                "responseMode": "onReceived"
+            },
+            "position": [
+                240,
+                300
+            ],
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2,
+            "webhookId": "website-enquiry-webhook"
+        },
+        {
+            "id": "b2222222-2222-4222-8222-222222222222",
+            "name": "Phone Present?",
+            "parameters": {
+                "conditions": {
+                    "combinator": "and",
+                    "conditions": [
+                        {
+                            "id": "phone-present",
+                            "leftValue": "={{ $json.phone || $json.phone_number || '' }}",
+                            "operator": {
+                                "operation": "notEmpty",
+                                "singleValue": true,
+                                "type": "string"
+                            },
+                            "rightValue": ""
+                        }
+                    ],
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "loose"
+                    }
+                },
+                "options": {}
+            },
+            "position": [
+                460,
+                300
+            ],
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2
+        },
+        {
+            "id": "b3333333-3333-4333-8333-333333333333",
+            "name": "WhatsApp Project Enquiry",
+            "parameters": {
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer REPLACE_WITH_META_WHATSAPP_ACCESS_TOKEN"
+                        },
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $json.phone || $json.phone_number }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"REPLACE_WITH_APPROVED_PROJECT_ENQUIRY_TEMPLATE_NAME\",\n    \"language\": { \"code\": \"en\" },\n    \"components\": [\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          { \"type\": \"text\", \"text\": \"{{ $json.name || 'there' }}\" },\n          { \"type\": \"text\", \"text\": \"{{ $json.project || 'our project' }}\" }\n        ]\n      }\n    ]\n  }\n}",
+                "method": "POST",
+                "options": {},
+                "sendBody": true,
+                "sendHeaders": true,
+                "specifyBody": "json",
+                "url": "https://graph.facebook.com/v21.0/REPLACE_WITH_WABA_PHONE_NUMBER_ID/messages"
+            },
+            "position": [
+                680,
+                240
+            ],
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2
+        },
+        {
+            "credentials": {
+                "googleSheetsOAuth2Api": {
+                    "id": "REPLACE_WITH_GOOGLE_CREDENTIAL_ID",
+                    "name": "Google account"
+                }
+            },
+            "id": "b4444444-4444-4444-8444-444444444444",
+            "name": "Google Sheets Append Enquiry",
+            "parameters": {
+                "columns": {
+                    "mappingMode": "defineBelow",
+                    "value": {
+                        "email": "={{ $json.email || '' }}",
+                        "message": "={{ $json.message || '' }}",
+                        "name": "={{ $json.name || '' }}",
+                        "phone": "={{ $json.phone || $json.phone_number || '' }}",
+                        "project": "={{ $json.project || '' }}",
+                        "received_at": "={{ $now.toISO() }}",
+                        "source": "Website",
+                        "status": "New"
+                    }
+                },
+                "documentId": {
+                    "__rl": true,
+                    "mode": "id",
+                    "value": "REPLACE_WITH_GOOGLE_SHEET_ID"
+                },
+                "options": {},
+                "sheetName": {
+                    "__rl": true,
+                    "mode": "name",
+                    "value": "Website Enquiries"
+                }
+            },
+            "position": [
+                900,
+                240
+            ],
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4
+        },
+        {
+            "id": "b5555555-5555-4555-8555-555555555555",
+            "name": "Telegram Alert (Optional)",
+            "parameters": {
+                "jsonBody": "={\n  \"chat_id\": \"REPLACE_WITH_TELEGRAM_CHAT_ID\",\n  \"text\": \"New website enquiry: {{ $('Webhook - Website Form').item.json.name || '' }} | {{ $('Webhook - Website Form').item.json.phone || $('Webhook - Website Form').item.json.phone_number || '' }} | Project: {{ $('Webhook - Website Form').item.json.project || '' }}\"\n}",
+                "method": "POST",
+                "options": {},
+                "sendBody": true,
+                "specifyBody": "json",
+                "url": "https://api.telegram.org/botREPLACE_WITH_TELEGRAM_BOT_TOKEN/sendMessage"
+            },
+            "position": [
+                1120,
+                240
+            ],
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2
+        },
+        {
+            "id": "b6666666-6666-4666-8666-666666666666",
+            "name": "Flag No Phone",
+            "parameters": {
+                "jsCode": "// No phone number supplied - log for manual follow-up by email only.\nreturn [{ json: { ...$input.first().json, status: 'No phone - manual follow-up required', received_at: new Date().toISOString() } }];"
+            },
+            "position": [
+                680,
+                420
+            ],
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2
+        }
+    ],
+    "pinData": {},
+    "settings": {
+        "executionOrder": "v1",
+        "saveDataErrorExecution": "all",
+        "saveDataSuccessExecution": "all",
+        "saveManualExecutions": true,
+        "timezone": "Asia/Kolkata"
+    },
+    "tags": [],
+    "versionId": "b0000000-0000-4000-8000-000000000002"
+}

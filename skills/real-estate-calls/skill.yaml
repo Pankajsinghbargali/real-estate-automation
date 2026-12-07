@@ -1,0 +1,5 @@
+name: real_estate_calls
+title: "Real Estate Call Flows"
+description: "Designs inbound and outbound call flows that qualify property leads, confirm site visits and log every call cleanly, for use whenever a real estate team handles lead calls."
+category: "Work and knowledge"
+include_in_prompt: true

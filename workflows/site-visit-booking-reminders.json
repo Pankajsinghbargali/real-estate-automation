@@ -1,0 +1,278 @@
+{
+    "active": false,
+    "connections": {
+        "Prepare Visit Times": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "Wait Until 1 Day Before",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "Wait Until 1 Day Before": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "WhatsApp Reminder - Day Before",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "Wait Until Visit Morning": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "WhatsApp Reminder - Visit Morning",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "Webhook - Booking Confirmed": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "Prepare Visit Times",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "WhatsApp Reminder - Day Before": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "Wait Until Visit Morning",
+                        "type": "main"
+                    }
+                ]
+            ]
+        },
+        "WhatsApp Reminder - Visit Morning": {
+            "main": [
+                [
+                    {
+                        "index": 0,
+                        "node": "Mark Reminder Status",
+                        "type": "main"
+                    }
+                ]
+            ]
+        }
+    },
+    "meta": {
+        "templateCredsSetupCompleted": false
+    },
+    "name": "Site Visit Booking Reminders",
+    "nodes": [
+        {
+            "id": "c1111111-1111-4111-8111-111111111111",
+            "name": "Webhook - Booking Confirmed",
+            "parameters": {
+                "httpMethod": "POST",
+                "options": {},
+                "path": "site-visit-booking",
+                "responseMode": "onReceived"
+            },
+            "position": [
+                240,
+                300
+            ],
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2,
+            "webhookId": "site-visit-booking-webhook"
+        },
+        {
+            "id": "c2222222-2222-4222-8222-222222222222",
+            "name": "Prepare Visit Times",
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "name",
+                            "name": "full_name",
+                            "type": "string",
+                            "value": "={{ $json.name || $json.full_name || '' }}"
+                        },
+                        {
+                            "id": "phone",
+                            "name": "phone",
+                            "type": "string",
+                            "value": "={{ $json.phone || $json.phone_number || '' }}"
+                        },
+                        {
+                            "id": "project",
+                            "name": "project",
+                            "type": "string",
+                            "value": "={{ $json.project || '' }}"
+                        },
+                        {
+                            "id": "visit_datetime",
+                            "name": "visit_datetime",
+                            "type": "string",
+                            "value": "={{ $json.visit_datetime }}"
+                        },
+                        {
+                            "id": "reminder_day_before_at",
+                            "name": "reminder_day_before_at",
+                            "type": "string",
+                            "value": "={{ DateTime.fromISO($json.visit_datetime).minus({ days: 1 }).toISO() }}"
+                        },
+                        {
+                            "id": "reminder_morning_at",
+                            "name": "reminder_morning_at",
+                            "type": "string",
+                            "value": "={{ DateTime.fromISO($json.visit_datetime).set({ hour: 9, minute: 0 }).toISO() }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "position": [
+                440,
+                300
+            ],
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4
+        },
+        {
+            "id": "c3333333-3333-4333-8333-333333333333",
+            "name": "Wait Until 1 Day Before",
+            "parameters": {
+                "dateTime": "={{ $json.reminder_day_before_at }}",
+                "resume": "specificTime"
+            },
+            "position": [
+                640,
+                300
+            ],
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "webhookId": "wait-day-before"
+        },
+        {
+            "id": "c4444444-4444-4444-8444-444444444444",
+            "name": "WhatsApp Reminder - Day Before",
+            "parameters": {
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer REPLACE_WITH_META_WHATSAPP_ACCESS_TOKEN"
+                        },
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"REPLACE_WITH_APPROVED_SITE_VISIT_REMINDER_TEMPLATE_NAME\",\n    \"language\": { \"code\": \"en\" },\n    \"components\": [\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          { \"type\": \"text\", \"text\": \"{{ $json.full_name }}\" },\n          { \"type\": \"text\", \"text\": \"{{ $json.project }}\" },\n          { \"type\": \"text\", \"text\": \"{{ $json.visit_datetime }}\" }\n        ]\n      }\n    ]\n  }\n}",
+                "method": "POST",
+                "options": {},
+                "sendBody": true,
+                "sendHeaders": true,
+                "specifyBody": "json",
+                "url": "https://graph.facebook.com/v21.0/REPLACE_WITH_WABA_PHONE_NUMBER_ID/messages"
+            },
+            "position": [
+                840,
+                300
+            ],
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2
+        },
+        {
+            "id": "c5555555-5555-4555-8555-555555555555",
+            "name": "Wait Until Visit Morning",
+            "parameters": {
+                "dateTime": "={{ $json.reminder_morning_at }}",
+                "resume": "specificTime"
+            },
+            "position": [
+                1040,
+                300
+            ],
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "webhookId": "wait-visit-morning"
+        },
+        {
+            "id": "c6666666-6666-4666-8666-666666666666",
+            "name": "WhatsApp Reminder - Visit Morning",
+            "parameters": {
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer REPLACE_WITH_META_WHATSAPP_ACCESS_TOKEN"
+                        },
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"REPLACE_WITH_APPROVED_SITE_VISIT_REMINDER_TEMPLATE_NAME\",\n    \"language\": { \"code\": \"en\" },\n    \"components\": [\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          { \"type\": \"text\", \"text\": \"{{ $json.full_name }}\" },\n          { \"type\": \"text\", \"text\": \"{{ $json.project }}\" },\n          { \"type\": \"text\", \"text\": \"{{ $json.visit_datetime }}\" }\n        ]\n      }\n    ]\n  }\n}",
+                "method": "POST",
+                "options": {},
+                "sendBody": true,
+                "sendHeaders": true,
+                "specifyBody": "json",
+                "url": "https://graph.facebook.com/v21.0/REPLACE_WITH_WABA_PHONE_NUMBER_ID/messages"
+            },
+            "position": [
+                1240,
+                300
+            ],
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2
+        },
+        {
+            "id": "c7777777-7777-4777-8777-777777777777",
+            "name": "Mark Reminder Status",
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "status",
+                            "name": "reminder_status",
+                            "type": "string",
+                            "value": "Both reminders sent"
+                        },
+                        {
+                            "id": "reminders_completed_at",
+                            "name": "reminders_completed_at",
+                            "type": "string",
+                            "value": "={{ $now.toISO() }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "position": [
+                1440,
+                300
+            ],
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4
+        }
+    ],
+    "pinData": {},
+    "settings": {
+        "executionOrder": "v1",
+        "saveDataErrorExecution": "all",
+        "saveDataSuccessExecution": "all",
+        "saveManualExecutions": true,
+        "timezone": "Asia/Kolkata"
+    },
+    "tags": [],
+    "versionId": "c0000000-0000-4000-8000-000000000003"
+}
