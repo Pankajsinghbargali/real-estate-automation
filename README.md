@@ -1,5 +1,7 @@
 # 🏡 Real Estate Automation — Sell Homes While You Sleep 😴➡️🔑
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![n8n Workflows](https://img.shields.io/badge/n8n_Workflows-4-orange)
+
 > **Leads aate hain aadhi raat ko bhi. Jawab bhi aadhi raat ko milna chahiye.** ⚡
 
 Ye repo ek **complete, ready-to-use automation system** hai real estate ke liye — WhatsApp flows, call scripts, listing verification, photo standards, import-ready n8n workflows aur AI skills — sab kuch ek jagah, taaki koi lead miss na ho, koi follow-up bhool na jaye, aur koi listing bina verify hue publish na ho. ✅
