@@ -44,7 +44,7 @@
 - The business is **solely responsible for determining the method of opt-in** and must comply with applicable law, and must **honour opt-out requests**.
 - Practical evidence-keeping (third-party guidance, not a quoted Meta rule): record source, timestamp, wording and channel of each opt-in on the contact record; purchased lists are not valid opt-in.
   - Sources: https://www.gtmflowos.com/guides/whatsapp-b2b-sales ; https://www.infiq.in/messaging-policy ; https://abetworks-website.onrender.com/blog/whatsapp-business-api-guide/
-- **Official policy URLs listed by a provider** (these appeared inside the InfiQ policy page; they were not separately fetched in this session): WhatsApp Business Messaging Policy — https://www.whatsapp.com/legal/messaging-policy ; WhatsApp Business Solution Terms — https://www.whatsapp.com/legal/business-solution-terms
+- **Official policy URLs listed by a provider** (these appeared inside the InfiQ policy page; they were not separately fetched in this session): WhatsApp Business Messaging Policy — https://www.whatsappbusiness.com/policy ; WhatsApp Business Solution Terms — https://www.whatsapp.com/legal/business-solution-terms
 
 ### 1.5 Quality rating — VERIFIED (via third parties citing Meta)
 
@@ -343,7 +343,7 @@ The following is a sensible design synthesis, **not** a verified external standa
 - https://chatmitra.com/blog/whatsapp-business-catalog/
 - https://theautomate.ai/blog/whatsapp-catalog/
 - https://developer.exotel.com/docs/whatsapp-support/catalog
-- https://www.whatsapp.com/legal/messaging-policy (listed inside a source; not fetched directly)
+- https://www.whatsappbusiness.com/policy (listed inside a source; not fetched directly)
 
 **Calls / India:**
 - https://www.acefone.com/blog/virtual-number-providers/?tid=EPjBvtuyxd1D4QtUxzi3Rw_lonS4w0SO3y2
