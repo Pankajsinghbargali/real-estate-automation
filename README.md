@@ -11,6 +11,7 @@ A complete, practical automation system for real estate lead handling — WhatsA
 - `flows/image-standards.md` — Property photography and AI-enhancement rules
 - `workflows/` — 4 import-ready n8n workflow JSONs (Meta lead to WhatsApp+CRM, website enquiry, site-visit reminders, daily follow-up digest) — see workflows/README.md
 - `skills/` — 3 Muse skills: real-estate-whatsapp, real-estate-calls, real-estate-listing-verification
+- `tools/TOOLS.md` — 16 recommended tools for India (WhatsApp providers, call tracking, CRM, listing portals, scheduling, payments) with prices checked 7 Dec 2026
 
 ## How to use
 
