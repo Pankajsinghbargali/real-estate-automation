@@ -64,6 +64,16 @@ Har flow step-by-step likha hai, ready-to-send Hinglish message templates ke saa
 
 ---
 
+## 🔗 Related Repositories
+
+- **[marketing-skills-for-marketers](https://github.com/Pankajsinghbargali/marketing-skills-for-marketers)** — 81 original marketing skills for AI agents: SEO, ads, CRO, copy, analytics, automation.
+- **[social-media-automation](https://github.com/Pankajsinghbargali/social-media-automation)** — social media automation: playbooks, tools, n8n workflows for Instagram, LinkedIn, Facebook, YouTube, X.
+- **[automations-for-marketers](https://github.com/Pankajsinghbargali/automations-for-marketers)** — the complete automation knowledge hub for marketers: ad publishing, dashboards, AI agents, voice agents.
+
+Ye chaaron repos ek hi family hain — skills, real estate, social media aur automation — ek jagah seekho, dusri jagah apply karo. 🔗
+
+---
+
 ## ⭐ Pasand Aaya? Ye Karo 👇
 
 - ⭐ **Star this repo** — taaki aur real estate teams tak ye system pahunche

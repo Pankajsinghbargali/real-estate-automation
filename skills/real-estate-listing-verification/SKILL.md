@@ -117,3 +117,7 @@
 - [Haryana RERA](https://haryanarera.gov.in/) for official registration records for Gurgaon and Haryana projects. Carry the exact registration number and project name into the check and record the status and validity the portal itself shows.
 
 - [RERA India portal links](https://rera.nic.in/) for reaching the official RERA portal of other states. Carry the state and registration number into the check and verify the record on the state portal it leads to.
+
+## Related
+
+- [social-media-automation](https://github.com/Pankajsinghbargali/social-media-automation) — social media automation: playbooks, tools, n8n workflows for Instagram, LinkedIn, Facebook, YouTube, X. Verified listing ki social posting aur promotion ke liye.

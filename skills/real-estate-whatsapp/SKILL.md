@@ -109,3 +109,7 @@
 ## Websites
 
 - [WhatsApp Business Platform](https://business.whatsapp.com/) for template categories, messaging limits and policy rules. Carry the exact template text into the check and verify the category against the current policy page.
+
+## Related
+
+- [marketing-skills-for-marketers](https://github.com/Pankajsinghbargali/marketing-skills-for-marketers) — 81 original marketing skills for AI agents: SEO, ads, CRO, copy, analytics, automation. Ad copy, audience aur funnel concepts ke liye.

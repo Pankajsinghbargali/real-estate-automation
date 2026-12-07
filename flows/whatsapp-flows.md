@@ -419,3 +419,7 @@ Use these inside a live conversation. Keep the tone the same as the templates ab
 ---
 
 *End of WhatsApp flows. Companion document: `call-flows.md` — call scripts, IVR tree, and objection handling for the same funnel.*
+
+---
+
+**Related:** Ad copy, audience aur funnel concepts ke liye dekho — [marketing-skills-for-marketers](https://github.com/Pankajsinghbargali/marketing-skills-for-marketers) — 81 original marketing skills for AI agents: SEO, ads, CRO, copy, analytics, automation.

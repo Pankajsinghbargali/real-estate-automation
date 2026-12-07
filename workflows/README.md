@@ -135,3 +135,7 @@ Suggested Sheet headers:
 - **No secrets in files:** These JSONs contain placeholders only. Keep your real tokens in n8n credentials, and never share an exported workflow after you've typed real tokens into node parameters — re-exporting would include them.
 - **Node versions:** These files use generic, widely available node types (`webhook`, `httpRequest`, `if`, `set`, `googleSheets`, `hubspot`, `code`, `scheduleTrigger`, `wait`). If your n8n version renames a field on import, open the flagged node, re-select the operation/credential, and save — the flow logic stays the same.
 
+
+---
+
+**Related:** n8n aur general marketing automation ke aur patterns ke liye dekho — [automations-for-marketers](https://github.com/Pankajsinghbargali/automations-for-marketers) — the complete automation knowledge hub for marketers: ad publishing, dashboards, AI agents, voice agents.

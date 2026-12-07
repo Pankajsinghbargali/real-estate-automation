@@ -340,3 +340,7 @@ Log within the same hour, in HubSpot / Zoho, on the contact + deal timeline:
 ---
 
 *End of call flows. Companion document: `whatsapp-flows.md` — WhatsApp automation flows for the same funnel, including the missed-call WhatsApp fallback and post-visit message templates referenced above.*
+
+---
+
+**Related:** Ad copy, audience aur funnel concepts ke liye dekho — [marketing-skills-for-marketers](https://github.com/Pankajsinghbargali/marketing-skills-for-marketers) — 81 original marketing skills for AI agents: SEO, ads, CRO, copy, analytics, automation.

@@ -229,3 +229,7 @@ All rows must be YES before the status moves to PUBLISHED. Initial and date each
 ---
 
 *End of document. Anything in this file that touches a specific project must be verified with the project's legal team or on the HARERA portal before publishing. This system flags and organises facts — it does not provide legal advice or a title opinion.*
+
+---
+
+**Related:** Verified listing ko social par promote karne ke liye dekho — [social-media-automation](https://github.com/Pankajsinghbargali/social-media-automation) — social media automation: playbooks, tools, n8n workflows for Instagram, LinkedIn, Facebook, YouTube, X.
